@@ -28,6 +28,7 @@ After you sign in, Railbed asks you to approve one business, Test or Live mode, 
 | Ask for | What happens |
 | --- | --- |
 | "Invoice Northwind $1,200 for the October retainer, due in 14 days" | Prepares the invoice, with its lines, due date, and any discount, tax, deposit or reminders you name, for you to confirm in Railbed, then returns its page to share. Ask it to email the invoice and Railbed sends it with a PDF |
+| "Who's past due on their subscription, and what's my MRR?" | Reads your subscriptions and recurring revenue, kept per currency, and prepares subscribing a customer to a plan, a cancellation, a pause or a resume for you to confirm in Railbed. Each period is an invoice the customer pays; nothing is charged automatically |
 | "Which invoices are overdue?" | Lists what is unpaid or late, with what each customer still owes, and prepares a reminder if you ask for one |
 | "Add Railbed checkout to this app" | Reads the current API and webhook docs, then implements hosted checkout, invoices from your own orders or your own checkout UI on your server, with signed webhook handling |
 | "Review my Railbed integration" | A read-only reviewer checks secret handling, idempotency, webhook signatures, fulfilment and Test/Live separation, and reports findings by file and line |
@@ -44,6 +45,8 @@ After you sign in, Railbed asks you to approve one business, Test or Live mode, 
 | --- | --- |
 | `connect-railbed` | Connect an account, confirm the business and mode, and disconnect |
 | `invoice-customers` | Invoice a customer, share or email the invoice, send reminders, void it, and see what is unpaid or overdue |
+| `manage-subscriptions` | See subscriptions, plans and recurring revenue; subscribe a customer to a plan, or cancel, pause, resume or keep a subscription |
+| `improve-conversion` | See where Live buyers drop off, what converts by item, source, country, device and way to pay, and what one buyer did before leaving, then get changes grounded in those figures |
 | `integrate-railbed` | Build or extend an integration from the current docs |
 | `review-integration` | Audit an existing integration without changing it |
 | `test-railbed-checkout` | Test checkout, webhooks and fulfilment in Test mode |
@@ -66,7 +69,7 @@ After you sign in, Railbed asks you to approve one business, Test or Live mode, 
 }
 ```
 
-Sign-in is OAuth with PKCE. Claude registers itself with Railbed's sign-in service and opens Railbed's sign-in page; there is no API key, token or client ID to configure. The plugin needs Railbed's MCP server 1.9.0 or later, which is what `mcp.railbed.io` runs.
+Sign-in is OAuth with PKCE. Claude registers itself with Railbed's sign-in service and opens Railbed's sign-in page; there is no API key, token or client ID to configure. The plugin needs Railbed's MCP server 1.9.0 or later, and 1.11.0 for subscriptions.
 
 The server's tools fall into four groups. The server is the source of truth for tool names and schemas.
 
@@ -74,8 +77,8 @@ The server's tools fall into four groups. The server is the source of truth for 
 | --- | --- |
 | Docs, no sign-in | `railbed_docs_search`, `railbed_docs_read` |
 | Connection | `railbed_get_connection`, `railbed_connect`, `railbed_get_profile`, `railbed_get_account` |
-| Reads | payments and payment summaries, orders, customers, invoices, reusable checkouts, webhook endpoints and deliveries, and the status of a proposed change |
-| Changes you confirm | create, email or void an invoice, create a reusable checkout, create or cancel a one-off link (an invoice for one amount), add, edit or remove a webhook endpoint, send a test webhook; plus `railbed_simulate_payment` in Test mode |
+| Reads | payments and payment summaries, orders, customers, invoices, subscriptions, plans and recurring revenue, reusable checkouts, webhook endpoints and deliveries, and the status of a proposed change |
+| Changes you confirm | create, email or void an invoice, subscribe a customer to a plan or cancel, pause, resume or keep a subscription, create a reusable checkout, create or cancel a one-off link (an invoice for one amount), add, edit or remove a webhook endpoint, send a test webhook; plus `railbed_simulate_payment` in Test mode |
 
 ## What data goes where
 

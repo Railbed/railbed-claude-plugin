@@ -1,8 +1,8 @@
 {
   "name": "railbed",
   "displayName": "Railbed",
-  "version": "1.5.1",
-  "description": "Invoice customers, look up payments, build Railbed card checkout and fix webhooks. Every change is a proposal you confirm in Railbed.",
+  "version": "1.8.0",
+  "description": "Invoice customers, manage subscriptions, look up payments, build Railbed card checkout and fix webhooks. Every change is a proposal you confirm in Railbed.",
   "author": {
     "name": "Railbed, LLC",
     "email": "support@railbed.com",
@@ -18,6 +18,7 @@
     "card payments",
     "invoices",
     "invoicing",
+    "subscriptions",
     "webhooks",
     "merchant api",
     "usdc",

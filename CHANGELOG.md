@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.8.0 — 2026-12-05
+
+- New skill, `improve-conversion`: read the business's customer journeys to see where Live buyers drop off (Viewed, Started, Went to a provider, Paid), where unpaid buyers stopped, and what converts by item, source, country, device and way to pay, open one buyer's visits and steps, and suggest changes grounded in those figures. It only reads.
+- Needs server 1.15.0 for `railbed_list_customer_journeys` and `railbed_get_customer_journey`; everything else works as before.
+
+## 1.7.1 — 2026-12-02
+
+- A buyer the business already named isn't asked for their email again: the integration skill and the reviewer teach sending the signed-in user's email from the server's own record (`customer_email`, with `customer.name` when the checkout asks for a name) when the server creates a checkout session. Railbed's page then opens on the ways to pay, showing "Paying as …", on the hosted page, in `Railbed.open` and in an embed opened with `session="pay_…"`, and an own-UI button goes straight to its provider with the email set. Taking that email from the browser, or relying on the embed's `email` attribute to skip the step, is a finding.
+- The test skill says such a session starts by itself when its page opens, so opening it is enough before a simulation.
+- No new tools; works with the same server as 1.7.0.
+
+## 1.7.0 — 2026-12-01
+
+- Own buttons for each way to pay: the integration skill and the reviewer teach a separate Cash App, PayPal, Venmo, Apple Pay or Crypto button in the merchant's own checkout screen. Each button is the started session's provider found by `id` (Apple Pay falls back to `stripe` or `topper` under the dedicated route's minimum), Crypto opens the session's new `crypto_url`, a missing provider hides its button and a fallback stays.
+- Claude can read the business's card providers and what a buyer would be offered for an amount with `railbed_list_payment_methods`.
+- Needs server 1.14.0 for `railbed_list_payment_methods`; everything else works as before.
+
+## 1.6.0 — 2026-11-23
+
+- New skill, `manage-subscriptions`: answer who is subscribed, past due or in a trial and what recurring revenue and churn look like (kept per currency), and prepare subscribing a customer to a plan, cancelling now or at the end of the paid time, pausing, resuming or keeping a subscription, for you to confirm in Railbed. Each period is an invoice the customer pays themselves; Claude never describes it as an automatic charge.
+- Needs server 1.11.0 for the subscription tools; everything else works with 1.9.0.
+
 ## 1.5.1 — 2026-11-20
 
 - The plugin holds configuration and instructions only: the validation script moved out of this repository, and Railbed runs it before each release. The unused SVG copy of the logo is gone; the icon is the PNG.
