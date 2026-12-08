@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.1 — 2026-12-08
+
+- Who pays the fees: the integration skill teaches `processing_fee_share` on a checkout session and `amount_total` (`amount` plus `processing_fee`) on the session, the payment and each webhook's payment. Show the buyer `amount_total`; keep checking and fulfilling on `amount`, the price. The reviewer flags an app that shows the price as the total when a fee applies, compares `amount_total` with the order, or adds its own surcharge.
+- Server 1.16.0 returns `processing_fee` and `amount_total` on `railbed_get_payment`; no new tools.
+
 ## 1.8.0 — 2026-12-05
 
 - New skill, `improve-conversion`: read the business's customer journeys to see where Live buyers drop off (Viewed, Started, Went to a provider, Paid), where unpaid buyers stopped, and what converts by item, source, country, device and way to pay, open one buyer's visits and steps, and suggest changes grounded in those figures. It only reads.
