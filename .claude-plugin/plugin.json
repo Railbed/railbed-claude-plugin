@@ -1,7 +1,7 @@
 {
   "name": "railbed",
   "displayName": "Railbed",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "description": "Invoice customers, manage subscriptions, look up payments, build Railbed card checkout and fix webhooks. Every change is a proposal you confirm in Railbed.",
   "author": {
     "name": "Railbed, LLC",

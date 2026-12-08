@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.2 — 2026-12-08
+
+- Who pays the fees, corrected: Railbed's own checkout keeps showing the merchant's price, `amount`, even when the buyer pays a share of the fees; the card provider asks for `amount_total` at the payment step. The integration skill now says to show `amount` before sending the buyer to Railbed (never raise the shown price), and the reviewer flags an app that shows `amount_total` there. 1.8.1 said to show `amount_total`; checking and fulfilling on `amount`, and adding no surcharge, are unchanged.
+
 ## 1.8.1 — 2026-12-08
 
 - Who pays the fees: the integration skill teaches `processing_fee_share` on a checkout session and `amount_total` (`amount` plus `processing_fee`) on the session, the payment and each webhook's payment. Show the buyer `amount_total`; keep checking and fulfilling on `amount`, the price. The reviewer flags an app that shows the price as the total when a fee applies, compares `amount_total` with the order, or adds its own surcharge.
