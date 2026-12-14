@@ -11,7 +11,7 @@
     {
       "name": "railbed",
       "source": "./",
-      "description": "Invoice customers, manage subscriptions, look up payments, build Railbed card checkout and fix webhooks. Every change is a proposal you confirm in Railbed."
+      "description": "Build checkout, guide Discord and Telegram setup, track payments, diagnose webhooks and prepare invoices, subscriptions and refunds for confirmation in Railbed."
     }
   ]
 }

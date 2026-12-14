@@ -5,6 +5,8 @@ description: Investigate Railbed webhook problems. List endpoints and delivery o
 
 # Diagnose webhooks
 
+Check the exact event names in `webhooks/events`. Invoice, subscription, refund and Discord access events require explicit selection. A paid event alone does not prove a Discord role was granted or a Telegram member joined. Check community access separately using the guide in `agents` at `community-access`.
+
 ## Look before anything else
 
 1. `railbed_get_connection`: name the business and mode. Test endpoints receive only Test events and Live endpoints only Live events, so a missing webhook is often in the other mode.
@@ -28,7 +30,7 @@ Reading history never authorizes changing an endpoint or sending an event.
 
 1. Get the exact receiver URL from the person: a public `https://` address with no username or password. Do not propose `localhost`, a private hostname or a tunnel address the person has not named; Live endpoints refuse non-public addresses. A tunnel for local work is a Test endpoint the person chooses.
 2. Check `railbed_list_webhooks` for an existing endpoint with that address or purpose, and edit it rather than adding a duplicate. A business can have up to 10 endpoints per mode.
-3. Save one `idempotency_key` for this change (1–100 visible ASCII characters, no spaces). Call `railbed_configure_webhook` with `action` `create`, `update` or `remove`, the `endpoint_id` for update and remove, and the `url`, `description` and `events` the person wants. Leave `events` out on create for the seven payment events; name the invoice events when the receiver handles them. For a send, call `railbed_test_webhook` with the `endpoint_id` and an `event`: `ping` by default; a Live endpoint accepts only `ping`, a Test endpoint can take any payment or invoice event as a sample.
+3. Save one `idempotency_key` for this change (1–100 visible ASCII characters, no spaces). Call `railbed_configure_webhook` with `action` `create`, `update` or `remove`, the `endpoint_id` for update and remove, and the `url`, `description` and `events` the person wants. Leave `events` out on create for the seven payment events; explicitly list every additional event the receiver handles. For a send, call `railbed_test_webhook` with the `endpoint_id` and an `event`: `ping` by default; a Live endpoint accepts only `ping`, for Test use a supported sample event from the tool's current schema.
 4. Give the person the returned confirmation URL and say the change is pending. It can be confirmed for 15 minutes. Webhooks send payment, customer and invoice data to the confirmed address, and editing an address moves pending retries to it. Never confirm on their behalf.
 5. After they confirm, call `railbed_get_operation` with the `operation_id`. Report success only when `state` is `completed`. `canceled`, `expired` and `failed` mean what they say. `unknown` means the change may have happened: ask the person to look in Developers before proposing anything else, and never retry with a new key.
 6. Repeat an interrupted call with the same key and the same arguments; it returns the same proposal.

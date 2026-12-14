@@ -17,7 +17,7 @@ Sign-in and permissions live on Railbed's server, not in this plugin:
 - Claude signs in with OAuth (authorization code with PKCE). No token or key is stored in these files.
 - The signed-in person approves one business, Test or Live mode, and Read only or Full access in Railbed. Tool arguments can't change that choice.
 - Every change to an invoice, checkout or webhook is a proposal the person confirms in Railbed's own page. The one exception is simulating a payment on a Test connection, which moves no money.
-- The tools can't move funds, refund payments, change payout wallets, accept held payments or reveal secrets.
+- The tools can't move funds, send a refund, change payout wallets, accept held payments or reveal secrets. A refund can only be prepared as a proposal the person confirms in Railbed, and the business then sends it from its own wallet.
 
 Disconnect at any time from https://app.railbed.io/developers#mcp.
 

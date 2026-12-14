@@ -1,6 +1,6 @@
 ---
 name: prepare-railbed-changes
-description: Prepare a reusable Railbed checkout for the person to confirm in their browser, whether a hosted checkout page, a pricing table with plans or a widget to embed, or prepare canceling an unpaid one-off link. Use when asked to create or set up a checkout page, pricing table, plans, a buy button or a widget in Railbed, or to cancel a link nobody has paid. Covers exact amounts, idempotency keys, the confirmation URL and railbed_get_operation. To bill one customer, use invoice-customers.
+description: Prepare a payment link or a reusable Railbed checkout for the person to confirm in their browser, whether a hosted checkout page, a pricing table with plans or a widget to embed, or prepare canceling an unpaid one-off link. Use when asked to create or set up a checkout page, pricing table, plans, a buy button or a widget in Railbed, or to cancel a link nobody has paid. Covers exact amounts, idempotency keys, the confirmation URL and railbed_get_operation. For a bill with lines or a due date, use invoice-customers.
 ---
 
 # Prepare Railbed changes
@@ -9,9 +9,12 @@ Every create and cancel is a proposal. Nothing exists, changes or is sent until 
 
 Pick the right thing first:
 
-- **One customer owes an amount:** an invoice. Use the `invoice-customers` skill.
+- **A one-off payment link:** use `railbed_create_payment_link` for a single amount.
+- **An itemized bill or a due date:** an invoice. Use the `invoice-customers` skill.
 - **Anyone can buy, any number of times:** a reusable checkout, below. Every buyer gets their own payment.
 - **Webhook endpoints:** the `diagnose-webhooks` skill.
+
+For paid Discord or Telegram access, follow `integrate-railbed` first. A generic checkout proposal cannot attach a community rule. Use the matching preset in Create and let the merchant approve the setup.
 
 ## Before proposing
 
@@ -21,20 +24,22 @@ Pick the right thing first:
    - `name`, the product or checkout name buyers see, and an optional `description`.
    - `currency`: `USD`, `EUR`, `GBP`, `CAD`, `AUD`, `INR` or `SEK`. Never guess a currency.
    - For a page or widget: `amount` as a decimal string with at most two places, `"49.00"`, from `1.00` to `100000.00`. Card providers take payments from about `2.00`.
-   - For a pricing table: `configuration.plans`, one to four plans, each with a `name`, one or two `prices` of `amount` and an optional `unit` label, `features` (up to 12 short lines; `[]` when there are none) and `recommended` (`true` or `false`), plus an optional `description`. Two prices per plan need `configuration.options`, the two labels of the switch, such as `["Monthly", "Yearly"]`. Railbed does not renew subscriptions; a unit is a label.
-   - Only when the person asks: `success_url` (in Live, a public `https://` page on their own site), `configuration.theme` (`light` or `dark`), `configuration.buttonLabel`, `configuration.routing` (how buyers reach a card provider; Smart Routing when left out) and `configuration.crypto` (`false` keeps the checkout card-only).
-3. When the request could be a repeat, look first with `railbed_list_checkouts`.
+   - For a pricing table: `configuration.plans`, one to four plans, each with a `name`, one or two `prices` of `amount` and an optional `unit` label, `features` (up to 12 short lines; `[]` when there are none) and `recommended` (`true` or `false`), plus an optional `description`. Two prices per plan need `configuration.options`, the two labels of the switch, such as `["Monthly", "Yearly"]`. A price label alone never starts a subscription. For invoice billing each period, see `manage-subscriptions`.
+   - Only when the person asks: `success_url` (in Live, a public `https://` page on their own site), `configuration.buttonLabel`, `configuration.routing` (how buyers reach a card provider; Smart Routing when left out) and `configuration.crypto` (`false` keeps the checkout card-only).
+   - For the look of a reusable checkout, offer top-level `appearance` with `theme` (light, dark or auto), `use_brand`, `accent`, `background`, `corners`, `edge`, `font`, `heading_font` and `logo`. Send the theme once. A background sets the shade. The merchant adds the header picture in the dashboard. For a widget only, top-level `intro` is `form` by default or `offer` to show the price and a button before the form. See `api/checkouts` at `the-appearance-object`.
+   - Keep card first. Only for an explicit crypto-only request, use `configuration.card: false` and `configuration.crypto: true` after checking the business accepts crypto.
+3. When the request could be a repeat, look first with `railbed_list_checkouts` or `railbed_list_payment_links`.
 
 ## Propose
 
 1. Choose one `idempotency_key` for this intended change (1–100 visible ASCII characters, no spaces) and keep it for the rest of the task.
-2. Call `railbed_create_checkout` once with that key.
+2. Call the chosen tool once with that key. Use `railbed_create_checkout` for a reusable checkout, `railbed_create_payment_link` for a one-off request or `railbed_cancel_payment_link` to cancel one.
 3. The result carries an `operation_id`, a `confirmation_url` and an expiry. Give the person the URL, repeat the values they will see (name, kind, each price with its currency), and say the change is pending. The page can be confirmed for 15 minutes; after that, prepare it again.
 
 ## After the person confirms
 
 1. Call `railbed_get_operation` with the `operation_id`.
-2. `completed`: report the result, including the new checkout's URL from `result` and the dashboard link. For a widget or an embed, the Share tab of the checkout in Railbed has the code to paste.
+2. `completed`: report the result, including any new buyer URL from `result` and the dashboard link. For a widget or an embed, the Share tab of the checkout in Railbed has the code to paste.
 3. `pending` or `processing`: not done. Check again when the person says they confirmed; avoid rapid polling.
 4. `canceled` or `expired`: nothing happened. Ask before preparing it again.
 5. `failed`: report the `error` code and message.
@@ -46,12 +51,12 @@ Pick the right thing first:
 - The same key with different values is refused as `idempotency_conflict`. A changed request is a new change with a new key, once the person asks for it.
 - At most 20 proposals can wait per connection. If refused for that reason, ask the person to confirm or cancel the waiting ones.
 
-## Cancel an unpaid one-off link
+## Make or cancel a one-off payment link
 
-Integrations and other apps make one-off links through the API; Railbed lists each as an invoice. `railbed_list_payment_links` finds them, and `railbed_cancel_payment_link` with the `payment_id` prepares closing one nobody has started paying. Once the payer has gone to a card provider it cannot be canceled, because their payment may be on its way. A canceled link reads `expired` with `canceled_at` set and sends `payment.canceled`; money that arrives afterwards still settles. Canceling never refunds.
+The dashboard offers **Create → Payment link** and lists links under **Invoices → Payment links**. `railbed_list_payment_links` finds them, and `railbed_cancel_payment_link` with the `payment_id` prepares closing one nobody has started paying. Once the payer has gone to a card provider it cannot be canceled, because their payment may be on its way. A canceled link reads `expired` with `canceled_at` set and sends `payment.canceled`; money that arrives afterwards still settles. Canceling never refunds.
 
-`railbed_create_payment_link` still makes such a link, for one amount and one payer, with `expires_in_days` (1–365, default 7) in place of a due date. Use it only when the person asks for a link that expires after a number of days or when a Test payment is needed quickly (see `test-railbed-checkout`); otherwise bill with an invoice. Say "invoice" to the person either way: that is what Railbed calls it.
+For `railbed_create_payment_link`, confirm `amount`, `currency` and any optional description, customer details, reference, routing or `expires_in_days` (1–365, default 7). Use the same proposal and confirmation flow as for a checkout. A payment link can collect money. For a read-only tracking link use `inspect-payments` instead.
 
 ## Not available here
 
-Editing or removing a checkout that exists, refunds, moving funds, payout wallet and fee changes, accepting a held payment, secret keys and signing secrets, and store connections stay in the dashboard. Say so rather than improvising.
+Editing or removing a checkout that exists, sending a refund (preparing one is the `refund-payments` skill), moving funds, payout wallet and fee changes, accepting a held payment, secret keys and signing secrets, and store connections stay in the dashboard. Say so rather than improvising.

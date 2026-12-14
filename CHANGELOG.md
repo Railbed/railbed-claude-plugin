@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.10.0 — 2026-12-14
+
+- Request read-only tracking links for individual payments on demand with Railbed MCP 1.18.0. Keep payout details private.
+- Guide paid Discord and Telegram setup, check membership separately and explain what Test actually changes.
+- Set checkout appearance and the widget opening screen. Include public customer pictures when integrating the API.
+- Follow the current provider instructions, distinguish payment links from invoices and defer wallet setup until Live.
+
+## 1.9.0 — 2026-12-10
+
+- New skill, `refund-payments`: read a business's refunds (`railbed_list_refunds`, `railbed_get_refund`; a payment's `amount_refunded` and `refunded`) and prepare a refund of a paid payment with `railbed_create_refund` for the person to confirm in Railbed. The skill says what a Railbed refund is: money the business sends from its own wallet, with Railbed asking the buyer where to send it and checking it arrived, or a refund made another way recorded and never verified. Sending, a new address, asking again and cancelling stay on the refund's page.
+- The skills, README and SECURITY.md no longer say the tools can't refund: they can prepare a refund, never send one. The integration skill teaches `POST /v1/refunds`, `refunds:write`, `amount_refunded` and the `refund.*` webhooks, and lists every create that honors `Idempotency-Key`.
+- The fee setting is named as Railbed shows it now: Settings → Customize Fee Structure (the reviewer's check is "Fee structure").
+- The integration skill names Cash App's button by its current id, `cashappusdc` (Railbed's own Cash App replaced `cashapp` on 2026-12-10).
+- Needs server 1.17.0 for the refund tools; everything else works as before.
+
 ## 1.8.2 — 2026-12-08
 
 - Who pays the fees, corrected: Railbed's own checkout keeps showing the merchant's price, `amount`, even when the buyer pays a share of the fees; the card provider asks for `amount_total` at the payment step. The integration skill now says to show `amount` before sending the buyer to Railbed (never raise the shown price), and the reviewer flags an app that shows `amount_total` there. 1.8.1 said to show `amount_total`; checking and fulfilling on `amount`, and adding no surcharge, are unchanged.
