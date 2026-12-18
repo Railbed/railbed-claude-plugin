@@ -24,6 +24,8 @@ Only when explicitly asked, identify the exact payment attempt and call `railbed
 
 If the URL is missing or null, direct the merchant to **Payments → View status** for that attempt. Never invent a link. A report of a transfer, an explorer link and a payment marked `paid` are different evidence. Confirm payment from a verified signed Railbed webhook or an authenticated payment read. To confirm fulfilment, check the merchant's order, credit or access record separately. A refund is a separate record.
 
+Compare `paid_at` with `expires_at` and check `paid_after_expiry`. An expired attempt may still be confirmed. Check the other attempts and any replacement order before advising delivery. Payments through an assigned direct card can have a verified charge without a per-sale wallet transfer. Never infer that route from a missing receipt alone.
+
 If a buyer reports sending money, check the exact payment attempt before suggesting a retry. Reads show stored status and cannot speed up confirmation. Keep pending or held payments unfulfilled. If two transfers appear against one payment, flag the discrepancy for review and check existing grants before any further action.
 
 ## Explain a status honestly
@@ -31,11 +33,11 @@ If a buyer reports sending money, check the exact payment attempt before suggest
 | Status | Meaning |
 |---|---|
 | `open` | Created, or started but not handed to a provider. Nobody has paid |
-| `pending` | The buyer went to a provider. Wait |
-| `paid` | Money arrived and passed Railbed's checks. Check the merchant’s record for actual fulfilment |
+| `pending` | The buyer opened a provider or received transfer instructions. Wait |
+| `paid` | Railbed confirmed the payment or the merchant accepted it. Check the merchant’s record for actual fulfilment |
 | `held` | Money arrived but failed a check, usually a shortfall. `hold_reason` says why and `hold_acceptable` whether the person can accept it in the dashboard. The assistant cannot accept it |
 | `failed` | Terminal Test failure |
-| `expired` | Nobody paid in time, or a canceled payment link (`canceled_at` set). Money that arrives late still settles |
+| `expired` | The payment window closed or the attempt was canceled (`canceled_at` set). Late evidence can still change the result |
 
 `amount` and `currency` are the price. `settlement.value_coin` and `settlement.merchant_received` are what moved, in the coin, and `settlement.merchant_received_usd` is the merchant's share in US dollars, whatever the coin; either can be null for a while after `paid`. Report a missing field as unknown, not as zero. Reads do not contact a provider, refresh a status or advance expiry; use `expires_at` when explaining an open record.
 

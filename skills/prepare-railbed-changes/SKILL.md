@@ -53,7 +53,9 @@ For paid Discord or Telegram access, follow `integrate-railbed` first. A generic
 
 ## Make or cancel a one-off payment link
 
-The dashboard offers **Create → Payment link** and lists links under **Invoices → Payment links**. `railbed_list_payment_links` finds them, and `railbed_cancel_payment_link` with the `payment_id` prepares closing one nobody has started paying. Once the payer has gone to a card provider it cannot be canceled, because their payment may be on its way. A canceled link reads `expired` with `canceled_at` set and sends `payment.canceled`; money that arrives afterwards still settles. Canceling never refunds.
+The dashboard offers **Create → Payment link** and lists links under **Invoices → Payment links**. `railbed_list_payment_links` finds them, and `railbed_cancel_payment_link` with the `payment_id` prepares closing one nobody has started paying. Once the payer has gone to a card provider or received a crypto address it cannot be canceled, because their payment may be on its way. A canceled link reads `expired` with `canceled_at` set and sends `payment.canceled`; money that arrives afterwards still settles. Canceling never refunds.
+
+For a dedicated button in the merchant's app, use the `integrate-railbed` workflow. Reusable checkout proposals support `configuration.routing.choice`, `provider` and `fallback`. They do not take a session’s `routing.providers`. For a one-off link restricted to Cash App use `payment_methods: ["card"]` and `routing: {"choice":"buyer","providers":["cashappusdc"]}` after checking the business and mode. A provider can still be unavailable for this buyer.
 
 For `railbed_create_payment_link`, confirm `amount`, `currency` and any optional description, customer details, reference, routing or `expires_in_days` (1–365, default 7). Use the same proposal and confirmation flow as for a checkout. A payment link can collect money. For a read-only tracking link use `inspect-payments` instead.
 

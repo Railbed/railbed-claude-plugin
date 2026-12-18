@@ -30,17 +30,19 @@ Call `railbed_simulate_payment` with `payment_id` and `outcome`:
 
 | Outcome | What Railbed does | Expected on the person's side |
 |---|---|---|
-| `paid` | About 97% of the value arrives; status `paid`; `payment.paid` sent | Order fulfilled once |
-| `underpaid` | Half arrives; status `held`; `payment.held` sent | Nothing fulfilled; the dashboard shows Needs your decision |
-| `declined` | Stays open; no failed webhook | Nothing fulfilled; the buyer can choose another provider |
+| `paid` | Simulates sufficient payment for this route, status `paid`; `payment.paid` sent | Order fulfilled once |
+| `underpaid` | Simulates a shortfall, status `held`; `payment.held` sent | Nothing fulfilled; the dashboard shows Needs your decision |
+| `declined` | Stays open; no failed webhook | Nothing fulfilled; offer another eligible provider if available |
 | `failed` | Terminal; `payment.failed` sent | Nothing fulfilled; a new session is needed |
 
 The result is the payment as `railbed_get_payment` returns it. A payment that is already paid, held, failed or expired keeps its result.
 
+For a late-payment test, the merchant’s server can call `POST /v1/payments/:id/simulate` on a started, uncanceled Test API session. Send `expire`, wait for `payment.expired`, then send `paid_after_expiry` on the same ID. These two outcomes are available through REST only. Never pass them to `railbed_simulate_payment`. See `api/payments` at `late-payments`.
+
 ## Check what happened
 
 - `railbed_list_webhook_deliveries` for each Test endpoint: event type, HTTP status and attempts for this `payment_id`. A 2xx proves the receiver answered, not that it verified the signature or fulfilled.
-- The person's logs or database: one grant per payment, nothing granted for `held`, `declined` or `failed`, and a second delivery of the same event ignored.
+- The person's logs or database: one grant per order across attempts, nothing granted for `held`, `declined` or `failed`, and a second delivery of the same event ignored.
 - `railbed_get_payment` for the stored status and settlement fields.
 
 Extend the plan when it matters: resend a delivery from the dashboard's delivery log to prove deduplication, send a request with a wrong signature to prove rejection, create two sessions with the same `order.id` to prove one fulfilment per order, or leave a session unpaid to see `payment.expired` after 24 hours.

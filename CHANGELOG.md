@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.2 — 2026-12-18
+
+- Use provider-specific checkout sessions for dedicated buttons. Match current offers by ID and preserve restrictions across attempts.
+- Check late payments, refund recovery and webhook retry timing. Distinguish REST simulation outcomes from the four supported by MCP.
+
 ## 1.10.1 — 2026-12-17
 
 - Separate a paid payment, webhook acceptance and actual fulfilment. Check the exact attempt before advising a retry.

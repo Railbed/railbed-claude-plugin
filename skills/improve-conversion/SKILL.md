@@ -12,12 +12,12 @@ Start with `railbed_get_connection` and state the business and mode. Customer jo
 Call `railbed_list_customer_journeys` with the period the person means (`24h`, `7d`, `30d` or `90d`; `7d` when they don't say). Its text is one Markdown document, and its structured result carries the same counts and the journey ids.
 
 - **Where buyers got to** is a funnel: Viewed (opened a page), Started (entered their email and pressed pay), Went to a provider (opened a card provider's page or chose crypto), Paid (the money arrived). Each buyer counts at every stage they reached. "Kept from the stage before" shows where the biggest fall is.
-- **Left** means no payment and nothing for 30 minutes. A held payment counts as Went to a provider until the business accepts it in the dashboard.
+- **Left** counts buyers with no activity for 30 minutes and no paid or held payment. They also appear in earlier stages. A held payment counts as Went to a provider until the business accepts it in the dashboard.
 - **Where unpaid buyers stopped** names the last step of each unpaid journey, such as "Left at the list of ways to pay" or "Came back from PayPal without paying".
 - **What converts** ranks items, sources (campaign tags, else the referring site), countries, devices and ways to pay by buyers and paid buyers. Paid ÷ buyers is the conversion rate.
 - When the document says the period was capped at 5,000 visits, say the figures cover the latest 5,000.
 
-Use `stage` to list one group of buyers (`left`, `provider`, `paid`) and follow `next_cursor` only as far as the question needs. Never add up a page of buyers and call it a total: the counts at the top already cover the whole period.
+Use `stage` to list one group of buyers (`left`, `provider`, `paid`) and follow `next_cursor` only as far as the question needs. Never add up a page of buyers and call it a total: use the counts at the top. If the report is limited to the latest 5,000 page loads, say so and narrow the period.
 
 ## Open buyers when the question needs it
 
