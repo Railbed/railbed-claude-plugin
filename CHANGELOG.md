@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.1 — 2026-12-17
+
+- Separate a paid payment, webhook acceptance and actual fulfilment. Check the exact attempt before advising a retry.
+- Save verified events and their work together. Prevent duplicate grants and investigate delayed deliveries using timestamps.
+
 ## 1.10.0 — 2026-12-14
 
 - Request read-only tracking links for individual payments on demand with Railbed MCP 1.18.0. Keep payout details private.

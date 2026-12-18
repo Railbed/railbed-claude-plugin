@@ -18,11 +18,13 @@ Check the exact event names in `webhooks/events`. Invoice, subscription, refund 
 - A 2xx means the receiver answered within 10 seconds. It does not prove the signature was checked, the order was fulfilled or money settled.
 - A 4xx usually comes from the receiver's own checks: a signature mismatch (a re-serialized body, a secret with a trailing newline or space, or the secret from the other mode), an unknown event type rejected instead of acknowledged, or a sample event (`metadata.sample` is `"true"`, order `ord_sample`) the receiver tried to read back and got a 404 for. An endpoint that a tool added through the API is removed, not retried, once its receiver answers 410 Gone.
 - A 3xx is a failure: redirects are not followed. Use the final address.
-- A 5xx or a timeout points at the receiver; fulfilment inside the request runs past 10 seconds.
+- For a 5xx or timeout, check the receiver and its dependencies. A fast 503 can indicate a temporary refusal. Confirm the cause in the receiver logs.
 - Retries come 1 minute, 5 minutes, 30 minutes, 2 hours, 6 hours and 12 hours after each failure, seven attempts over about 21 hours, each with a fresh `t` and `v1`. The same event id can arrive more than once, and events can arrive out of order.
 - Test sends and resends are never retried.
 
 Confirm the scheme with `railbed_docs_search` and `railbed_docs_read` (`webhooks`, `webhooks/signatures`, `webhooks/events`) and cite the URL: `Railbed-Signature: t=…,v1=…`, HMAC-SHA256 over `{t}.{raw body}` with the `whsec_…` secret, a five-minute tolerance on `t`, every `v1` compared in constant time. If the person's receiver code is open, read it against those points. Without code, give the checklist and a snippet in their language.
+
+Compare the paid time, webhook attempts, receiver acceptance and actual fulfilment for the same payment. Report each time you can verify and mark missing steps unknown. A 2xx confirms acceptance only. If the receiver is slow, check whether it verifies the signature and durably saves the event and pending work together before acknowledging. Deduplicate events by event id and guard the grant by payment and order. Check existing grants before considering a resend.
 
 ## Prepare a change only when asked
 

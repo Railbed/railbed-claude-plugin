@@ -22,7 +22,9 @@ Lists return 20 records by default and 50 at most, newest first. Follow `next_cu
 
 Only when explicitly asked, identify the exact payment attempt and call `railbed_get_payment` with its `payment_id` and `include_tracking_url: true`. Return the read-only `tracking_url` privately to the requester. Anyone with the URL can see payment details and, when available, the incoming transaction on a public explorer. A payment link can also show the named recipient and reference. Keep URLs out of logs, reports and public posts. Never send the buyer private dashboard Markdown or payout evidence.
 
-If the URL is missing or null, direct the merchant to **Payments → View status** for that attempt. Never invent a link. A report of a transfer, an explorer link and a payment marked `paid` are different evidence. Verify fulfilment through the merchant's authenticated record or signed webhook. A refund is a separate record.
+If the URL is missing or null, direct the merchant to **Payments → View status** for that attempt. Never invent a link. A report of a transfer, an explorer link and a payment marked `paid` are different evidence. Confirm payment from a verified signed Railbed webhook or an authenticated payment read. To confirm fulfilment, check the merchant's order, credit or access record separately. A refund is a separate record.
+
+If a buyer reports sending money, check the exact payment attempt before suggesting a retry. Reads show stored status and cannot speed up confirmation. Keep pending or held payments unfulfilled. If two transfers appear against one payment, flag the discrepancy for review and check existing grants before any further action.
 
 ## Explain a status honestly
 
@@ -30,7 +32,7 @@ If the URL is missing or null, direct the merchant to **Payments → View status
 |---|---|
 | `open` | Created, or started but not handed to a provider. Nobody has paid |
 | `pending` | The buyer went to a provider. Wait |
-| `paid` | Money arrived and passed Railbed's checks. The only status that fulfils |
+| `paid` | Money arrived and passed Railbed's checks. Check the merchant’s record for actual fulfilment |
 | `held` | Money arrived but failed a check, usually a shortfall. `hold_reason` says why and `hold_acceptable` whether the person can accept it in the dashboard. The assistant cannot accept it |
 | `failed` | Terminal Test failure |
 | `expired` | Nobody paid in time, or a canceled payment link (`canceled_at` set). Money that arrives late still settles |
