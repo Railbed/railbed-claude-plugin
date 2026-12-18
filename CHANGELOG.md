@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.0 — 2026-12-18
+
+- Compare checkout conversion by segment, inspect event timelines and suggest a measured website or app experiment.
+
 ## 1.10.2 — 2026-12-18
 
 - Use provider-specific checkout sessions for dedicated buttons. Match current offers by ID and preserve restrictions across attempts.

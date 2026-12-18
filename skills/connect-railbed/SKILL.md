@@ -51,3 +51,7 @@ Point the person to https://app.railbed.io/developers#mcp. Under AI assistants, 
 Connection help for people: https://railbed.com/docs/mcp/
 
 For account setup, use `railbed_get_account` after approval. For Discord roles or Telegram channel memberships, read the `agents` guide at `community-access` and use `integrate-railbed`. An installed integration alone does not prove access was granted. Test setup needs no payout wallet. The owner adds one in Railbed before taking Live payments.
+
+## Offer a next question
+
+After confirming the intended Live business, offer this example when the merchant wants to improve checkout. “Where did buyers leave checkout in the last seven days? Compare mobile and desktop and suggest one test for my website or app.” Read only access works. Wait for a request before reading journeys. Skip the suggestion in Test. Verify the business and mode again if the person manages more than one business.
