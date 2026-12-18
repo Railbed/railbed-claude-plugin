@@ -5,6 +5,8 @@ description: Check or establish the Railbed connection before any account work. 
 
 # Connect Railbed
 
+For first setup in an app or website, start with the read-only project walkthrough in `integrate-railbed` using the workspace the person authorized. Identify the existing checkout before asking stack questions. No account connection is needed for that step. Skip project inspection for account-only tasks.
+
 The plugin's MCP server is `https://mcp.railbed.io/mcp`. `railbed_docs_search` and `railbed_docs_read` work without sign-in. Every other tool needs an OAuth sign-in and an approved business.
 
 Where the person signs in depends on the app:

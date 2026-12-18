@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.1 — 2026-12-18
+
+- Trace one purchase in the connected project before recommending a Railbed integration. Cite the existing files and plan Test coverage without reading private data.
+
 ## 1.11.0 — 2026-12-18
 
 - Compare checkout conversion by segment, inspect event timelines and suggest a measured website or app experiment.
