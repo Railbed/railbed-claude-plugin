@@ -11,7 +11,7 @@
     {
       "name": "railbed",
       "source": "./",
-      "description": "Build checkout, guide Discord and Telegram setup, track payments, diagnose webhooks and prepare invoices, subscriptions and refunds for confirmation in Railbed."
+      "description": "Build checkout, run an online store, guide Discord and Telegram setup, track payments, diagnose webhooks and prepare invoices, subscriptions and refunds for confirmation in Railbed."
     }
   ]
 }

@@ -36,6 +36,7 @@ After you sign in, Railbed asks you to approve one business, Test or Live mode, 
 | "Review my Railbed integration" | A read-only reviewer checks secret handling, idempotency, webhook signatures, fulfilment and Test/Live separation, and reports findings by file and line |
 | "Test my checkout end to end" | In Test mode, simulates paid, underpaid, declined and failed payments and checks what your webhook receiver and fulfilment did |
 | "What did we take yesterday?" | Totals paid payments for a period, each currency and settlement asset kept separate |
+| "Set up an online store for my candles in Test" | Asks for prices, stock and delivery, prepares the products, collections, shipping, tax and look for you to confirm in Railbed, then checks the result. Commerce isn't open to every business yet |
 | "Why are my webhooks failing?" | Reads endpoints and recent deliveries and explains each failure from its HTTP status and attempts |
 | "Set up a pricing table with Starter and Pro plans" | Prepares a reusable checkout page, pricing table or widget for you to confirm in Railbed, then returns its address |
 
@@ -49,6 +50,7 @@ After you sign in, Railbed asks you to approve one business, Test or Live mode, 
 | `invoice-customers` | Invoice a customer, share or email the invoice, send reminders, void it, and see what is unpaid or overdue |
 | `manage-subscriptions` | See subscriptions, plans and recurring revenue; subscribe a customer to a plan, or cancel, pause, resume or keep a subscription |
 | `improve-conversion` | See where Live buyers drop off, what converts by item, source, country, device and way to pay, and what one buyer did before leaving, then get changes grounded in those figures |
+| `run-online-store` | Set up and run a Railbed Commerce store: products, delivery, tax, look, Shopify import, orders to send and opening it, each change confirmed by you |
 | `refund-payments` | See what was refunded and whether a refund arrived; prepare a refund of a paid payment, or record one made another way, for you to confirm |
 | `integrate-railbed` | Build or extend an integration from the current docs |
 | `review-integration` | Audit an existing integration without changing it |
@@ -72,7 +74,7 @@ After you sign in, Railbed asks you to approve one business, Test or Live mode, 
 }
 ```
 
-Sign-in is OAuth with PKCE. Claude registers itself with Railbed's sign-in service and opens Railbed's sign-in page; there is no API key, token or client ID to configure. Use Railbed MCP 1.18.0 or later for all workflows, including tracking links.
+Sign-in is OAuth with PKCE. Claude registers itself with Railbed's sign-in service and opens Railbed's sign-in page; there is no API key, token or client ID to configure. Use Railbed MCP 1.20.0 or later for all workflows, including online stores.
 
 The server's tools fall into five groups. The server is the source of truth for tool names and schemas.
 

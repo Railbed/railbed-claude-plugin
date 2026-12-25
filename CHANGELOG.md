@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12.0 — 2026-12-25
+
+- New skill, `run-online-store`: set up and run a Railbed Commerce store with the merchant. Read the store, its products and orders, then prepare products, delivery, tax, discounts, pages, the look, a Shopify import, tracking numbers and opening for the person to confirm in Railbed. Commerce isn't open to every business yet.
+- Needs server 1.20.0 for the store tools. Everything else works as before.
+
 ## 1.11.1 — 2026-12-18
 
 - Trace one purchase in the connected project before recommending a Railbed integration. Cite the existing files and plan Test coverage without reading private data.

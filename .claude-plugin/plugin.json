@@ -1,8 +1,8 @@
 {
   "name": "railbed",
   "displayName": "Railbed",
-  "version": "1.11.1",
-  "description": "Build checkout, guide Discord and Telegram setup, track payments, diagnose webhooks and prepare invoices, subscriptions and refunds for confirmation in Railbed.",
+  "version": "1.12.0",
+  "description": "Build checkout, run an online store, guide Discord and Telegram setup, track payments, diagnose webhooks and prepare invoices, subscriptions and refunds for confirmation in Railbed.",
   "author": {
     "name": "Railbed, LLC",
     "email": "support@railbed.com",
@@ -20,6 +20,7 @@
     "invoicing",
     "subscriptions",
     "refunds",
+    "online store",
     "webhooks",
     "merchant api",
     "usdc",
